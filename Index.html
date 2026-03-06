@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Celio - Gestion de Magasin</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-styles">
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .safe-area-bottom {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .custom-shadow {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            celio: '#136dec',
+            'celio-light': '#ebf3ff',
+            'celio-dark': '#0f58bd',
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-24">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="p-1">
+<svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<h1 class="text-lg font-bold" id="page-title">Planning Optimisé</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-slate-400 font-medium italic">Dernière sauvegarde: 14:32</span>
+<button class="p-2 bg-slate-100 rounded-full">
+<svg class="h-5 w-5 text-celio" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: ContentContainer -->
+<main class="p-4 space-y-6" id="main-content">
+<!-- SECTION: Planning View -->
+<section class="tab-content active space-y-6" id="view-planning">
+<!-- Alerts -->
+<div class="space-y-3" data-purpose="alerts">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Alertes &amp; Conformité</p>
+<div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-custom flex justify-between items-center">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">Critical</span>
+<p class="font-bold text-sm text-red-900">VHT Gap Alert</p>
+</div>
+<p class="text-xs text-red-700">-1.2 gap. Action immédiate requise.</p>
+</div>
+<div class="bg-red-200 p-2 rounded-lg text-red-600">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
+</div>
+</div>
+<div class="bg-orange-50 border-l-4 border-orange-400 p-4 rounded-custom flex justify-between items-center">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="bg-orange-400 text-white text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">Warning</span>
+<p class="font-bold text-sm text-orange-900">Hour Balance Overflow</p>
+</div>
+<p class="text-xs text-orange-700">2 membres &gt; 8h d'heures supp.</p>
+</div>
+<div class="bg-orange-200 p-2 rounded-lg text-orange-600">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+</div>
+</div>
+</div>
+<!-- Quick Stats Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-4 rounded-custom border border-slate-200 shadow-sm">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Objectif vs Réalisé VHT</p>
+<p class="text-xl font-bold mt-1">14.2 <span class="text-slate-300 font-medium">/ 15.5</span></p>
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-celio h-full" style="width: 82%"></div>
+</div>
+</div>
+<div class="bg-white p-4 rounded-custom border border-slate-200 shadow-sm">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Prévision CA Total</p>
+<p class="text-xl font-bold mt-1">12 450€</p>
+<p class="text-[10px] text-green-600 font-bold mt-1">+4.2% vs S-1</p>
+</div>
+</div>
+<!-- Weekly Accordion -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<h2 class="font-bold text-xl">Octobre 2023</h2>
+<div class="flex gap-1">
+<button class="p-1 border border-slate-200 rounded bg-white text-slate-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 19l-7-7 7-7"></path></svg></button>
+<button class="p-1 border border-slate-200 rounded bg-white text-slate-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-custom overflow-hidden">
+<div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+<span class="font-bold text-sm">Semaine 41 (9 - 15 oct.)</span>
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
+</div>
+<div class="divide-y divide-slate-100 p-4 space-y-4">
+<!-- Day Entry -->
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-celio-light rounded-lg flex flex-col items-center justify-center text-celio">
+<span class="text-[10px] font-bold uppercase">Lun</span>
+<span class="text-lg font-bold leading-none">09</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-bold">Jean Roch</p>
+<p class="text-[10px] text-slate-500">Manager</p>
+</div>
+<div class="px-3 py-1 bg-celio-light border border-celio/20 rounded-full text-celio text-xs font-bold">
+                     10:00 - 19:00
+                   </div>
+</div>
+</div>
+</div>
+<!-- Absence entry -->
+<div class="flex items-center gap-4 pt-4">
+<div class="w-12 h-12 bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-400">
+<span class="text-[10px] font-bold uppercase">Mar</span>
+<span class="text-lg font-bold leading-none">10</span>
+</div>
+<div class="flex-1 flex justify-between items-center">
+<div>
+<p class="text-sm font-bold text-slate-400">Marie Dupont</p>
+<p class="text-[10px] text-red-500 font-bold">Congés</p>
+</div>
+<span class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Absent</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: Équipe View -->
+<section class="tab-content space-y-4" id="view-equipe">
+<div class="flex justify-between items-center">
+<h2 class="text-xl font-bold">Gestion d'équipe</h2>
+<button class="bg-celio text-white px-4 py-2 rounded-custom text-sm font-bold flex items-center gap-2">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+          Ajouter
+        </button>
+</div>
+<div class="space-y-4">
+<!-- Staff Card -->
+<div class="bg-white p-4 rounded-custom border border-slate-200 flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-orange-100 overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNQW1VydLgtlbUqrPUrgk6AzYQFGM6XXNI81dyOQ4G0W4pM58aEP4eQfMRiJz-_28ttY3MM53M3AgN6PEl2c61Sj7H3HDUplP6bd_4C1MTOiGhFUUigPLvRmd9FnTa3wey-vaHVv9tE5qtr_BW24JG2lhhrwt83SMHBSt8R9IWg72QiEIWp9kkRikFHzsYlcuK0hKd9tq447pEgoFwh0KJKsz-65YH2i2aB9LcSQHNaq54y7uzM51n0vDwU80K8n21LnXV_M8FmUpM"/>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg">Jean Dupont</h3>
+<p class="text-xs text-slate-500 flex items-center gap-1">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              Vendeur • CDD
+            </p>
+<div class="flex gap-2 mt-2">
+<span class="bg-slate-100 px-2 py-0.5 rounded text-[10px] font-bold text-slate-600">24H / SEMAINE</span>
+</div>
+</div>
+<button class="text-slate-300 hover:text-red-500">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+</button>
+</div>
+<div class="bg-white p-4 rounded-custom border border-slate-200 flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-teal-100 overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfhR5xanFzkVnt_FUh1nQgIuqtZ0GBHcT5TTdFlLHg2djIYU-BvEMtE0jt52VzU2VG5Di-ObJA94n0JP2qSSBhIEtxQ6M5xwPKykISxAytk1skpG_qABVuNivWNL817YNErg9bpCOjEk3UNqns0rqeGOLpROYBbBAeWByARO2uqtFo-G8296yG4UAQxluJVxxvCJJAJWg0ScnePwQN2tV0bCCnbajsiBqRRuPhfZiguaOSjJlSaRmLWnSgDX5FtviiShz0C66bKq0X"/>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg">Marie Leroi</h3>
+<p class="text-xs text-slate-500 flex items-center gap-1">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              Responsable • CDI
+            </p>
+<div class="flex gap-2 mt-2">
+<span class="bg-slate-100 px-2 py-0.5 rounded text-[10px] font-bold text-slate-600">35H / SEMAINE</span>
+</div>
+</div>
+<button class="text-slate-300">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION: Absences View -->
+<section class="tab-content space-y-6" id="view-absences">
+<div class="bg-white p-5 rounded-custom border border-slate-200 shadow-sm">
+<h2 class="font-bold mb-4 flex items-center gap-2">
+<svg class="w-5 h-5 text-celio" fill="currentColor" viewbox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"></path></svg>
+          Ajouter une absence
+        </h2>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-1 uppercase">Type d'événement</label>
+<select class="w-full border-slate-200 rounded-custom text-sm">
+<option>Congés</option>
+<option>Maladie</option>
+<option>Réunion équipe</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-1 uppercase">Cible</label>
+<select class="w-full border-slate-200 rounded-custom text-sm">
+<option>Membre spécifique</option>
+<option>Toute l'équipe</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-1 uppercase">Début</label>
+<input class="w-full border-slate-200 rounded-custom text-sm" type="date"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-1 uppercase">Fin</label>
+<input class="w-full border-slate-200 rounded-custom text-sm" type="date"/>
+</div>
+</div>
+<button class="w-full bg-celio text-white font-bold py-3 rounded-custom flex justify-center items-center gap-2">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            Planifier l'événement
+          </button>
+</div>
+</div>
+<div>
+<h3 class="font-bold mb-3">Événements Planifiés</h3>
+<div class="space-y-3">
+<div class="bg-white p-4 rounded-custom border border-slate-200 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold">Congés - Jean Dupont</p>
+<p class="text-[10px] text-slate-400">12 Juin - 18 Juin 2024</p>
+</div>
+</div>
+<button class="text-slate-300"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: Contraintes View -->
+<section class="tab-content space-y-6" id="view-contraintes">
+<div class="flex justify-between items-center">
+<h2 class="text-2xl font-bold">Septembre 2023</h2>
+<button class="text-celio text-sm font-bold flex items-center gap-1">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          Changer
+        </button>
+</div>
+<!-- Semaine Block -->
+<div class="bg-white rounded-custom border border-slate-200 overflow-hidden shadow-sm">
+<div class="p-4 border-b border-slate-100 font-bold bg-slate-50">
+          Semaine 1 : 1 sept. - 7 sept.
+        </div>
+<div class="p-4 space-y-5">
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase mb-3">Load Type</p>
+<div class="flex bg-slate-100 p-1 rounded-lg">
+<button class="flex-1 py-2 rounded-md bg-emerald-500 text-white font-bold text-sm">Basse</button>
+<button class="flex-1 py-2 rounded-md text-slate-500 font-bold text-sm">Moyenne</button>
+<button class="flex-1 py-2 rounded-md text-slate-500 font-bold text-sm">Haute</button>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase mb-3">Opening Days</p>
+<div class="flex justify-between">
+<!-- Day Toggle -->
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400">L</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center border border-emerald-200">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path></svg>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400">M</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center border border-emerald-200">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path></svg>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400">M</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center border border-emerald-200">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path></svg>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400">J</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center border border-emerald-200">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path></svg>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400">V</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center border border-emerald-200">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" fill-rule="evenodd"></path></svg>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400">S</span>
+<div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center border border-red-200">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400">D</span>
+<div class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center border border-red-200">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" fill-rule="evenodd"></path></svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: Paramètres View -->
+<section class="tab-content space-y-6" id="view-parametres">
+<div class="bg-celio-light p-4 rounded-custom border border-celio/20">
+<div class="flex items-start gap-3">
+<div class="bg-celio text-white p-1 rounded-full">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" fill-rule="evenodd"></path></svg>
+</div>
+<div class="flex-1">
+<h4 class="text-celio font-bold text-sm">Règles VHT</h4>
+<p class="text-xs text-slate-600 mt-1">Max 200€ pour les semaines basses, cible samedi ±5%.</p>
+<button class="text-celio text-[10px] font-bold uppercase mt-3 flex items-center gap-1">Voir Détails <svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></button>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2 uppercase">Nom du Magasin</label>
+<input class="w-full border-slate-200 rounded-custom text-sm font-medium p-3" type="text" value="Paris Flagship Store"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2 uppercase">Mois</label>
+<input class="w-full border-slate-200 rounded-custom text-sm p-3" type="month" value="2024-05"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2 uppercase">VHT Cible</label>
+<input class="w-full border-slate-200 rounded-custom text-sm p-3" type="number" value="185"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 mb-2 uppercase">Objectif CA Mensuel (€)</label>
+<input class="w-full border-slate-200 rounded-custom text-xl font-bold text-celio p-3" type="text" value="125 000"/>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold">Objectifs CA Journaliers</h3>
+<span class="text-[10px] text-slate-400 font-bold uppercase">Mai 2024</span>
+</div>
+<div class="bg-white p-4 rounded-custom border border-slate-100 shadow-sm grid grid-cols-7 gap-2">
+<!-- Calendar Preview -->
+<div class="col-span-7 grid grid-cols-7 text-center text-[8px] font-bold text-slate-300 uppercase mb-2">
+<span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+</div>
+<div class="h-12 bg-slate-50 rounded"></div>
+<div class="h-12 bg-slate-50 rounded"></div>
+<div class="h-12 border border-slate-100 rounded flex flex-col items-center justify-center">
+<span class="text-[8px] text-slate-400">1</span><span class="text-[10px] font-bold">3.5k</span>
+</div>
+<div class="h-12 border border-slate-100 rounded flex flex-col items-center justify-center">
+<span class="text-[8px] text-slate-400">2</span><span class="text-[10px] font-bold">3.2k</span>
+</div>
+<div class="h-12 border border-slate-100 rounded flex flex-col items-center justify-center">
+<span class="text-[8px] text-slate-400">3</span><span class="text-[10px] font-bold">4.1k</span>
+</div>
+<div class="h-12 bg-celio-light border border-celio/20 rounded flex flex-col items-center justify-center text-celio">
+<span class="text-[8px] font-bold">4</span><span class="text-[10px] font-bold">7.8k</span>
+</div>
+<div class="h-12 border border-slate-100 rounded flex flex-col items-center justify-center text-slate-300">
+<span class="text-[8px]">5</span><span class="text-[8px] font-bold uppercase">OFF</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-celio text-white rounded-full shadow-xl flex items-center justify-center transition-transform active:scale-90 z-40" id="fab">
+<svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+</button>
+</main>
+<!-- END: ContentContainer -->
+<!-- BEGIN: BottomNavigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-2 safe-area-bottom z-50">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center gap-1 text-celio nav-item" id="nav-planning" onclick="switchTab('planning')">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" fill-rule="evenodd"></path></svg>
+<span class="text-[10px] font-bold">PLANNING</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 nav-item" id="nav-contraintes" onclick="switchTab('contraintes')">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10px] font-bold">CONTRAINTES</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 nav-item" id="nav-absences" onclick="switchTab('absences')">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10px] font-bold">ABSENCES</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 nav-item" id="nav-equipe" onclick="switchTab('equipe')">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path></svg>
+<span class="text-[10px] font-bold">ÉQUIPE</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 nav-item" id="nav-parametres" onclick="switchTab('parametres')">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" fill-rule="evenodd"></path></svg>
+<span class="text-[10px] font-bold">RÉGLAGES</span>
+</button>
+</div>
+</nav>
+<!-- END: BottomNavigation -->
+<script data-purpose="app-logic">
+    function switchTab(viewId) {
+      // Titles for each view
+      const titles = {
+        'planning': 'Planning Optimisé',
+        'equipe': 'Gestion d\'Équipe',
+        'absences': 'Gestion des Absences',
+        'contraintes': 'Contraintes Magasin',
+        'parametres': 'Paramètres & Config'
+      };
+
+      // Update active content
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.getElementById('view-' + viewId).classList.add('active');
+
+      // Update Nav active state
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('text-celio');
+        item.classList.add('text-slate-400');
+      });
+      document.getElementById('nav-' + viewId).classList.add('text-celio');
+      document.getElementById('nav-' + viewId).classList.remove('text-slate-400');
+
+      // Update Header Title
+      document.getElementById('page-title').textContent = titles[viewId];
+
+      // Hide/Show FAB based on context
+      const fab = document.getElementById('fab');
+      if(viewId === 'parametres' || viewId === 'absences') {
+        fab.style.display = 'none';
+      } else {
+        fab.style.display = 'flex';
+      }
+
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body></html>
